@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gieo Quẻ Kinh Dịch</title>
+<meta name="description" content="Hãy tĩnh tâm gieo quẻ và đón nhận thông điệp dành cho bạn.">
+<meta property="og:title" content="Gieo Quẻ Kinh Dịch">
+<meta property="og:description" content="Hãy tĩnh tâm gieo quẻ và đón nhận thông điệp dành cho bạn.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fffef9">
+<style>
+:root{--gold:#b8862d;--ink:#5d3f18;--cream:#fffdf7;--paper:#fcf4e2;--border:#e3c78b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 15%,#fffef9,#f8ebd0 58%,#ebd4a6);display:flex;align-items:center;justify-content:center;overflow-x:hidden}
+.wrap{width:min(940px,94vw);min-height:92vh;min-height:92svh;justify-content:center;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 14px}
+h1{font-size:clamp(26px,4.8vw,46px);letter-spacing:2.5px;margin:8px 0;color:#8a5614}
+.sub{font-size:clamp(14px,2vw,19px);margin:0 0 8px}
+.scene{height:clamp(220px,34vh,330px);width:100%;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:height .35s ease}
+.divination{font-size:clamp(108px,17vw,170px);filter:drop-shadow(0 14px 14px #8a561445);cursor:pointer;z-index:2;user-select:none;transition:transform .25s,font-size .35s ease}
+.divination:hover{transform:scale(1.06) rotate(-4deg)}
+.fly{position:absolute;font-size:clamp(84px,13vw,124px);opacity:0;visibility:hidden;z-index:4;pointer-events:none}
+.fly.go{visibility:visible;animation:hexFly 1.2s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes hexFly{0%{transform:translateY(90px) scale(.25) rotate(-25deg);opacity:0}65%{transform:translateY(-65px) scale(1.2) rotate(14deg);opacity:1}100%{transform:translateY(-25px) scale(1) rotate(0);opacity:1}}
+.sparkles{position:absolute;inset:0;pointer-events:none}
+.sparkles span{position:absolute;animation:twinkle 1.2s ease-out both}
+@keyframes twinkle{0%{opacity:0;transform:scale(.2) translateY(20px)}45%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(.7) translateY(-25px)}}
+.hint{font-size:17px;margin:2px 0 14px}
+button{border:0;border-radius:40px;padding:15px 28px;font-size:17px;font-weight:bold;cursor:pointer;background:linear-gradient(120deg,#c99436,#8f5b18);color:#fffdf8;box-shadow:0 7px 18px #7a4f1640}
+button:disabled{opacity:.65;cursor:wait}
+.card{width:min(980px,94vw);max-height:92vh;overflow:auto;padding:clamp(20px,4.4vh,46px) clamp(20px,5vw,66px);border:1px solid var(--border);border-radius:26px;color:var(--ink);text-align:center;background:linear-gradient(145deg,var(--cream),var(--paper));box-shadow:0 24px 70px #4a2f0c66}
+.card::backdrop{background:#4a2f0c99}
+.card[open]{animation:pop .65s ease-out}
+@keyframes pop{0%{transform:scale(.3) rotate(-8deg);opacity:0}70%{transform:scale(1.05) rotate(2deg);opacity:1}100%{transform:scale(1);opacity:1}}
+.card .label{font-size:clamp(13px,1.6vw,18px);letter-spacing:2px;color:#8a5c1a;margin:6px 0 clamp(10px,2.2vh,20px);font-weight:bold}
+.hex-title{font-family:"Palatino Linotype","Noto Serif","Times New Roman",serif;font-size:clamp(25px,min(4.2vw,6.6vh),48px);line-height:1.25;color:#7c470c;margin:0 0 clamp(10px,2.4vh,22px);text-wrap:balance;font-weight:700;font-synthesis-weight:none;text-rendering:optimizeLegibility}
+#reading{font-family:"Palatino Linotype","Noto Serif","Times New Roman",serif;font-size:clamp(21px,min(3.2vw,5.2vh),38px);line-height:1.5;color:#5d3f18;text-wrap:balance;overflow-wrap:break-word;font-synthesis-weight:none;text-rendering:optimizeLegibility}
+#reading.long{font-size:clamp(17px,min(2.2vw,3.6vh),27px);line-height:1.58;text-wrap:pretty}
+.card button{margin-top:clamp(18px,3.6vh,34px)}
+button:focus-visible{outline:3px solid #7c470c;outline-offset:3px}
+.yy{display:block;width:1em;height:1em}
+.keep{display:inline-block}
+.sub,.hint{text-wrap:balance}
+.fig svg{display:block;margin:0 auto 14px;height:clamp(58px,10.5vh,84px);fill:#7c470c}
+.note{text-wrap:balance;font-size:clamp(14px,1.5vw,17px);line-height:1.4;color:#7e6032;margin:clamp(12px,2.2vh,20px) 0 0}
+.orn{font-size:24px;margin-top:12px}
+button,.divination{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.count{font-size:13px;color:#8c6a38;margin:16px 0}
+@media(max-width:520px){h1{font-size:7vw;letter-spacing:1px}.sub{font-size:16px}.hint{font-size:16px}.count{font-size:14px}.scene{height:300px}.divination{font-size:180px}.fly{font-size:130px}#cast{min-width:220px}.card{padding:22px 18px}.hex-title{font-size:27px}#reading{font-size:22px}#reading.long{font-size:18px;line-height:1.6}}
+@media(max-height:700px) and (max-width:520px){.orn{display:none}.scene{height:230px}.divination{font-size:150px}#reading.long{font-size:16.5px;line-height:1.48}.card button{margin-top:16px;padding:13px 26px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>GIEO QUẺ KINH DỊCH</h1>
+  <p class="sub">Một lần gieo quẻ – Một lời khai thị</p>
+  <p class="sub" style="font-size:14px;color:#8c6a38">Hãy tĩnh tâm gieo quẻ và đón nhận thông điệp dành cho bạn ✨</p>
+  <div class="scene" id="scene">
+    <div class="divination" id="divination" role="button" tabindex="0" aria-label="Gieo quẻ Kinh Dịch"><svg class="yy" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="47" fill="#fbf3e2" stroke="#5d3f18" stroke-width="6"/><path d="M-47 0A47 47 0 0 0 47 0A23.5 23.5 0 0 1 0 0A23.5 23.5 0 0 0 -47 0Z" fill="#5d3f18"/><circle cx="-23.5" r="7" fill="#fbf3e2"/><circle cx="23.5" r="7" fill="#5d3f18"/></svg></div>
+    <div class="fly" id="fly" aria-hidden="true"><svg class="yy" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="47" fill="#fbf3e2" stroke="#5d3f18" stroke-width="6"/><path d="M-47 0A47 47 0 0 0 47 0A23.5 23.5 0 0 1 0 0A23.5 23.5 0 0 0 -47 0Z" fill="#5d3f18"/><circle cx="-23.5" r="7" fill="#fbf3e2"/><circle cx="23.5" r="7" fill="#5d3f18"/></svg></div>
+    <div class="sparkles" id="sparkles"></div>
+  </div>
+  <p class="hint" id="hint">Chạm vào biểu tượng Âm Dương để gieo quẻ nhé!</p>
+  <button id="cast">GIEO QUẺ</button>
+  <div class="count" id="count">Mỗi lần gieo quẻ là một thông điệp mới</div>
+</main>
+<dialog class="card" id="card" aria-labelledby="hexTitle">
+  <div class="fig" id="hexFig"></div>
+  <div class="label">QUẺ KINH DỊCH DÀNH CHO BẠN</div>
+  <div class="hex-title" id="hexTitle"></div>
+  <div id="reading"></div>
+  <div class="orn">✨</div>
+  <p class="note">Quẻ để chiêm nghiệm, không phải lời tiên đoán.</p>
+  <button id="closeCard" type="button" autofocus>Đóng quẻ</button>
+</dialog>
+<script>
+// Mỗi dòng: sáu vạch từ trên xuống (1 = liền, 0 = đứt) | tên quẻ | lời quẻ
+const readings = [
+"111111|Thuần Càn (乾)|Trời – sức mạnh, quyền chủ động, sáng tạo. Thời vận phát triển, nên tự tin, quyết đoán nhưng tránh kiêu ngạo.",
+"000000|Thuần Khôn (坤)|Đất – bao dung, nhẫn nại, nuôi dưỡng. Thành công nhờ mềm mỏng, khiêm nhường và biết thuận thời.",
+"010001|Thủy Lôi Truân (屯)|Khởi đầu gian nan. Việc mới thường gặp trở ngại, cần kiên trì, xây dựng nền móng, chưa nên nóng vội.",
+"100010|Sơn Thủy Mông (蒙)|Mông muội, thiếu hiểu biết. Cần học hỏi, tìm người chỉ dẫn, không quyết định khi chưa sáng tỏ.",
+"010111|Thủy Thiên Nhu (需)|Chờ đợi. Cơ hội chưa đến lúc, cần kiên nhẫn chuẩn bị, không cưỡng cầu.",
+"111010|Thiên Thủy Tụng (訟)|Tranh chấp, bất đồng. Nên tránh đối đầu, giải quyết bằng lý lẽ và sự công bằng.",
+"000010|Địa Thủy Sư (師)|Quân đội, tổ chức. Muốn thành công phải có kỷ luật, người lãnh đạo tốt và mục tiêu rõ ràng.",
+"010000|Thủy Địa Tỷ (比)|Gắn kết, đoàn kết. Cần tìm người đồng hành đáng tin cậy, chọn đúng bạn và đối tác.",
+"110111|Phong Thiên Tiểu Súc (小畜)|Tích lũy nhỏ. Tiến triển còn chậm, nên tích lũy kiến thức, tiền bạc và nguồn lực.",
+"111011|Thiên Trạch Lý (履)|Bước đi, lễ nghĩa. Phải thận trọng trong từng hành động, biết giữ nguyên tắc và cư xử đúng mực.",
+"000111|Địa Thiên Thái (泰)|Thái bình, hanh thông. Âm dương hòa hợp, vận thế tốt, công việc và quan hệ có cơ hội phát triển.",
+"111000|Thiên Địa Bĩ (否)|Bế tắc, không thông. Hoàn cảnh bất lợi, dễ gặp người không đồng lòng. Nên giữ mình, chờ thời.",
+"111101|Thiên Hỏa Đồng Nhân (同人)|Đồng lòng, hợp tác. Có quý nhân, bạn bè và cộng sự tốt; thành công đến từ sự đoàn kết.",
+"101111|Hỏa Thiên Đại Hữu (大有)|Sở hữu lớn, thịnh vượng. Có tài năng, nguồn lực và cơ hội thành công; cần biết chia sẻ và giữ đức.",
+"000100|Địa Sơn Khiêm (謙)|Khiêm tốn. Có năng lực nhưng không phô trương, biết nhường nhịn sẽ được người khác kính trọng.",
+"001000|Lôi Địa Dự (豫)|Vui vẻ, phấn khởi. Thời cơ thuận lợi, tinh thần hứng khởi; cần chuẩn bị kế hoạch, tránh chủ quan.",
+"011001|Trạch Lôi Tùy (隨)|Thuận theo. Biết thích nghi với hoàn cảnh, lựa chọn hướng đi phù hợp, không cố chấp.",
+"100110|Sơn Phong Cổ (蠱)|Sửa chữa cái cũ, xử lý tồn đọng. Cần dũng cảm nhìn nhận sai lầm và cải tổ những vấn đề lâu ngày.",
+"000011|Địa Trạch Lâm (臨)|Tiến đến, quản lý. Cơ hội đang đến gần, thuận lợi cho phát triển, mở rộng và xây dựng quan hệ.",
+"110000|Phong Địa Quán (觀)|Quan sát, nhìn nhận. Nên lùi lại để nhìn toàn cảnh, suy xét kỹ trước khi hành động.",
+"101001|Hỏa Lôi Phệ Hạp (噬嗑)|Cắn hợp, xử lý chướng ngại. Cần giải quyết dứt điểm vấn đề, phân định đúng sai và giữ kỷ cương.",
+"100101|Sơn Hỏa Bí (賁)|Trang sức, vẻ đẹp. Chú trọng hình thức, sự tinh tế nhưng không được để vẻ ngoài che lấp bản chất.",
+"100000|Sơn Địa Bác (剝)|Bong tróc, suy thoái. Một giai đoạn mất mát hoặc suy giảm; nên bảo toàn những gì còn tốt, tránh mạo hiểm.",
+"000001|Địa Lôi Phục (復)|Trở lại, hồi phục. Sau khó khăn bắt đầu có chuyển biến tích cực, cơ hội làm lại và tái sinh.",
+"111001|Thiên Lôi Vô Vọng (無妄)|Chân thật, không vọng động. Hãy sống ngay thẳng, hành động tự nhiên, tránh mưu cầu thiếu chính đáng.",
+"100111|Sơn Thiên Đại Súc (大畜)|Tích lũy lớn. Có năng lực và tiềm lực phát triển mạnh, nhưng cần kiềm chế, học hỏi và chuẩn bị.",
+"100001|Sơn Lôi Di (頤)|Nuôi dưỡng. Chú trọng sức khỏe, lời nói, tư tưởng và những gì mình tiếp nhận mỗi ngày.",
+"011110|Trạch Phong Đại Quá (大過)|Gánh nặng quá lớn. Áp lực vượt sức chịu đựng, cần thay đổi cấu trúc và tìm cách giải quyết quyết liệt.",
+"010010|Thuần Khảm (坎)|Hiểm trở, nước sâu. Khó khăn có thể lặp lại, cần giữ vững tinh thần, cẩn trọng và không mất phương hướng.",
+"101101|Thuần Ly (離)|Ánh sáng, sự sáng suốt. Trí tuệ, danh tiếng và sự rõ ràng; cần có điểm tựa và giữ sự tỉnh táo.",
+"011100|Trạch Sơn Hàm (咸)|Cảm ứng, thu hút. Sự rung động, tình cảm và hấp dẫn giữa hai người; tốt cho tình yêu và sự hòa hợp khi chân thành.",
+"001110|Lôi Phong Hằng (恆)|Bền vững, lâu dài. Thành công đến từ sự kiên định, chung thủy và duy trì những giá trị tốt đẹp.",
+"111100|Thiên Sơn Độn (遯)|Lui về, rút lui. Biết lùi đúng lúc để bảo vệ bản thân, tránh xung đột không cần thiết.",
+"001111|Lôi Thiên Đại Tráng (大壯)|Sức mạnh lớn. Có năng lượng và khả năng hành động mạnh mẽ, nhưng phải biết kiểm soát sức mạnh.",
+"101000|Hỏa Địa Tấn (晉)|Tiến lên, thăng tiến. Vận thế phát triển, dễ được công nhận, có cơ hội thăng chức và mở rộng.",
+"000101|Địa Hỏa Minh Di (明夷)|Ánh sáng bị tổn thương. Gặp hoàn cảnh không thuận lợi, nên giữ trí tuệ, kín đáo và bảo vệ bản thân.",
+"110101|Phong Hỏa Gia Nhân (家人)|Gia đình. Đề cao tình thân, trách nhiệm, nề nếp và sự hòa thuận trong gia đình.",
+"101011|Hỏa Trạch Khuê (睽)|Đối lập, bất hòa. Hai bên khác biệt quan điểm, cần tôn trọng sự khác nhau và tìm điểm chung.",
+"010100|Thủy Sơn Kiển (蹇)|Trắc trở, khó tiến. Đường đi gặp chướng ngại, nên tìm sự trợ giúp và thay đổi phương hướng.",
+"001010|Lôi Thủy Giải (解)|Giải thoát, tháo gỡ. Khó khăn dần được giải quyết, mâu thuẫn có cơ hội hóa giải, cuộc sống nhẹ nhàng hơn.",
+"100011|Sơn Trạch Tổn (損)|Giảm bớt, hy sinh. Cần biết buông bỏ điều không cần thiết, giảm ham muốn và tập trung vào giá trị cốt lõi.",
+"110001|Phong Lôi Ích (益)|Gia tăng, lợi ích. Thời kỳ phát triển, có sự hỗ trợ, nên làm việc thiện và tạo giá trị cho người khác.",
+"011111|Trạch Thiên Quải (夬)|Quyết đoán, dứt khoát. Đến lúc phải đưa ra quyết định rõ ràng, loại bỏ điều không phù hợp.",
+"111110|Thiên Phong Cấu (姤)|Gặp gỡ bất ngờ. Xuất hiện cơ hội hoặc người mới, nhưng cần tỉnh táo trước sức hấp dẫn ban đầu.",
+"011000|Trạch Địa Tụy (萃)|Hội tụ, tập hợp. Có cơ hội kết nối, xây dựng cộng đồng và tập hợp nguồn lực.",
+"000110|Địa Phong Thăng (升)|Đi lên, thăng tiến. Phát triển từng bước, có sự nâng đỡ, thành công nhờ kiên trì.",
+"011010|Trạch Thủy Khốn (困)|Khốn khó, bế tắc. Cảm giác bị giới hạn, thiếu nguồn lực; cần giữ khí chất và tìm lối thoát từ bên trong.",
+"010110|Thủy Phong Tỉnh (井)|Giếng nước. Nguồn lực lâu dài, giá trị bền vững và sự đóng góp cho cộng đồng.",
+"011101|Trạch Hỏa Cách (革)|Thay đổi, cải cách. Đã đến lúc thay đổi điều cũ không còn phù hợp, nhưng cần đúng thời điểm và có căn cứ.",
+"101110|Hỏa Phong Đỉnh (鼎)|Cái vạc (đỉnh) – chuyển hóa, nâng tầm. Xây dựng nền tảng mới, phát triển trí tuệ, tài năng và vị thế.",
+"001001|Thuần Chấn (震)|Sấm động, chấn động. Có biến cố bất ngờ, cần bình tĩnh, can đảm và giữ vững tinh thần.",
+"100100|Thuần Cấn (艮)|Dừng lại, tĩnh tâm. Biết dừng đúng lúc, giữ tâm an định, không chạy theo những điều ngoài khả năng.",
+"110100|Phong Sơn Tiệm (漸)|Tiến triển từ từ. Thành công đến chậm nhưng chắc chắn, tốt cho hôn nhân, sự nghiệp và xây dựng lâu dài.",
+"001011|Lôi Trạch Quy Muội (歸妹)|Em gái về nhà chồng, vị thế chưa thuận. Quan hệ có thể thiếu cân bằng, cần xem xét kỹ cam kết và vị trí của mỗi người.",
+"001101|Lôi Hỏa Phong (豐)|Phong thịnh, sung túc. Thời kỳ phát triển mạnh, đạt thành tựu lớn; cần chuẩn bị cho sự thay đổi của thời vận.",
+"101100|Hỏa Sơn Lữ (旅)|Lữ hành, xa quê. Hoàn cảnh chưa ổn định, có thể phải thay đổi môi trường, cần khiêm tốn và linh hoạt.",
+"110110|Thuần Tốn (巽)|Gió, thâm nhập. Sức mạnh mềm dẻo, kiên trì, dùng sự khéo léo và thuyết phục để đạt mục tiêu.",
+"011011|Thuần Đoài (兌)|Niềm vui, giao tiếp. Thuận lợi cho giao lưu, hợp tác, tình cảm; cần tránh vui quá hóa dễ dãi.",
+"110010|Phong Thủy Hoán (渙)|Tan rã, giải tán. Phá bỏ sự chia cách, tháo gỡ bế tắc, khôi phục sự kết nối và đoàn kết.",
+"010011|Thủy Trạch Tiết (節)|Tiết chế, giới hạn. Cần có nguyên tắc, biết đủ, quản lý tiền bạc và cảm xúc.",
+"110011|Phong Trạch Trung Phu (中孚)|Lòng thành tín. Sự chân thành, niềm tin và trung thực là nền tảng để xây dựng quan hệ lâu dài.",
+"001100|Lôi Sơn Tiểu Quá (小過)|Việc nhỏ vượt mức. Nên chú trọng những việc nhỏ, hành động thận trọng, không tham vọng quá lớn.",
+"010101|Thủy Hỏa Ký Tế (既濟)|Đã hoàn thành, đã qua sông. Công việc cơ bản thành công, nhưng cần duy trì sự cảnh giác để tránh suy giảm.",
+"101010|Hỏa Thủy Vị Tế (未濟)|Chưa hoàn thành. Mọi việc còn dang dở, cơ hội vẫn còn nhưng cần kiên trì, hoàn thiện từng bước."
+];
+const $=id=>document.getElementById(id);
+let last=-1, total=0, busy=false;
+function show(entry){
+  const [bits,name,text]=entry.split('|');
+  $('hexFig').innerHTML='<svg viewBox="0 0 60 65" aria-hidden="true">'+[...bits].map((v,i)=>{const y=i*11+(i>2?3:0);return v==='1'?`<rect y="${y}" width="60" height="7"/>`:`<rect y="${y}" width="26" height="7"/><rect x="34" y="${y}" width="26" height="7"/>`}).join('')+'</svg>';
+  const box=$('hexTitle');box.textContent='';
+  name.split(/ (?=\()/).forEach((t,i)=>{const e=document.createElement('span');e.className='keep';e.textContent=t;if(i)box.append(' ');box.append(e)});
+  $('reading').textContent=text;$('reading').className=text.length>170?'long':'';
+}
+function sparkle(){ $('sparkles').innerHTML='';['✨','✦','⭐','✧','🌟','✦','🪙','✧','🌟','✨'].forEach((s,i)=>{const e=document.createElement('span');e.textContent=s;e.style.left=(7+(i*17)%87)+'%';e.style.top=(8+(i*31)%78)+'%';e.style.fontSize=(18+i%3*8)+'px';e.style.animationDelay=(i*.055)+'s';$('sparkles').appendChild(e)})}
+function castHex(){
+ if(busy||$('card').open||!readings.length)return;busy=true;
+ const fly=$('fly'), div=$('divination');
+ div.style.visibility='hidden';
+ fly.classList.remove('go');fly.style.opacity='1';fly.style.visibility='visible';
+ void fly.offsetWidth;fly.classList.add('go');
+ $('cast').disabled=true;$('cast').textContent='ĐANG GIEO QUẺ...';$('hint').textContent='Âm Dương đang chuyển động, quẻ đang hiện ra...';sparkle();
+ setTimeout(()=>{
+   let i;if(readings.length===1)i=0;else{do{i=Math.floor(Math.random()*readings.length)}while(i===last)}last=i;total++;
+   show(readings[i]);
+   fly.classList.remove('go');fly.style.opacity='0';fly.style.visibility='hidden';
+   div.style.visibility='visible';
+   $('card').showModal();$('card').scrollTop=0;
+   $('cast').disabled=false;$('cast').textContent='GIEO QUẺ TIẾP THEO';
+   $('hint').textContent='Một quẻ Kinh Dịch được gửi đến bạn.';$('count').textContent='Bạn đã gieo '+total+' quẻ Kinh Dịch';busy=false;
+ },1150);
+}
+$('closeCard').addEventListener('click',()=>$('card').close());
+$('cast').addEventListener('click',castHex);$('divination').addEventListener('click',castHex);
+$('divination').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();castHex()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('card').open&&!e.repeat){e.preventDefault();castHex()}});
+</script>
+</body>
+</html>
